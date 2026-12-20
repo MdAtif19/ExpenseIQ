@@ -8,7 +8,7 @@ live Chart.js charts.
 
 ## Live demo
 
-<!-- LIVE_DEMO_URL: replace with the production Vercel URL once deployed -->
+**https://expenseiq-mdatif19s-projects.vercel.app**
 
 A one-click Vercel deployment is configured in this repo (`vercel.json` +
 `api/index.js`): the React build is served statically and the Express API

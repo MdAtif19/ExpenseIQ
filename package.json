@@ -2,7 +2,7 @@
   "name": "expenseiq",
   "version": "1.0.0",
   "private": true,
-  "description": "ExpenseIQ — full-stack personal finance tracker (React, Node.js, REST API, JWT auth)",
+  "description": "ExpenseIQ \u2014 full-stack personal finance tracker (React, Node.js, REST API, JWT auth)",
   "scripts": {
     "build": "npm run build --prefix client",
     "dev:client": "npm run dev --prefix client",
@@ -13,5 +13,12 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "type": "module",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
   }
 }

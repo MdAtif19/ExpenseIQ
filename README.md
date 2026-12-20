@@ -6,6 +6,26 @@ CRUD APIs for transactions and an analytics endpoint that aggregates
 income/expense totals and category-wise spending, visualised in the UI with
 live Chart.js charts.
 
+## Live demo
+
+<!-- LIVE_DEMO_URL: replace with the production Vercel URL once deployed -->
+
+A one-click Vercel deployment is configured in this repo (`vercel.json` +
+`api/index.js`): the React build is served statically and the Express API
+runs as a serverless function in the same deployment. Once deployed, log in
+with the seeded demo account:
+
+- **Email:** `demo@expenseiq.app`
+- **Password:** `demo1234`
+
+> **Demo-data note:** on Vercel the JSON store lives in `/tmp`, so demo
+> data resets whenever the serverless instance cold-starts or redeploys.
+> That is intentional for a public demo — don't store real finances in it.
+> A production deployment should swap `server/src/store.js` for a real
+> database (see "Storage choice" below).
+
+<!-- Screenshots: add dashboard + charts screenshots here -->
+
 ## Features
 
 - **Accounts** — register and log in; passwords are hashed with scrypt
@@ -102,6 +122,17 @@ npm run preview --prefix client      # preview the built app
 If the API is deployed on a different origin, set `VITE_API_URL` in
 `client/.env` before building (see `client/.env.example`) and set
 `CORS_ORIGIN` on the server to the frontend's origin.
+
+### Deploying to Vercel (single deployment)
+
+The repo root is Vercel-ready — no dashboard build settings needed:
+
+1. Import this repository in Vercel (root directory = repo root).
+2. Set the `JWT_SECRET` environment variable to a long random string.
+3. Deploy. `vercel.json` builds the client (`client/dist`) and rewrites
+   `/api/*` to the serverless function in `api/index.js`, which wraps the
+   same Express app as `server/src/app.js` and seeds the demo account
+   above when its store is empty.
 
 ### Environment variables
 
@@ -204,6 +235,8 @@ curl http://localhost:4000/api/analytics -H 'Authorization: Bearer <jwt>'
 
 ```
 ExpenseIQ/
+├── api/index.js             # Vercel serverless entry (wraps the Express app)
+├── vercel.json              # single-deployment build + /api rewrite
 ├── client/                  # React + Vite frontend
 │   ├── index.html
 │   ├── vite.config.js       # dev proxy /api -> localhost:4000
@@ -260,3 +293,7 @@ npm test                  # from the repo root
 ## Author
 
 Md Atif — [mdatifaslam19@gmail.com](mailto:mdatifaslam19@gmail.com)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

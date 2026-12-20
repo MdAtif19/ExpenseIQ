@@ -1,0 +1,17 @@
+{
+  "name": "expenseiq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ExpenseIQ — full-stack personal finance tracker (React, Node.js, REST API, JWT auth)",
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
